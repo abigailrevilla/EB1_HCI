@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulsoComercial | CRM Inteligente para Pymes de Comercio y Servicios</title>
+  
+  <!-- Tipografías Modernas: Plus Jakarta Sans e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN para utilidad responsiva y espaciado consistente -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons para iconografía limpia SaaS -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              500: '#4F46E5',
+              600: '#4338CA',
+              700: '#3730A3',
+              900: '#1E1B4B',
+            },
+            emerald: {
+              50: '#ECFDF5',
+              500: '#10B981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- =====================================================================
+       SECCIÓN CSS3 MODERNO (Variables, Scrollbars, Animaciones, Microinteracciones)
+       Para separar a GitHub Pages: mover todo el bloque <style> a `styles.css`
+       ===================================================================== -->
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --brand-indigo: #3730A3;
+      --brand-indigo-light: #4F46E5;
+      --accent-emerald: #10B981;
+      --alert-amber: #F59E0B;
+      --alert-rose: #EF4444;
+      --border-subtle: #E2E8F0;
+      --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+      --shadow-float: 0 20px 25px -5px rgba(30, 27, 75, 0.18), 0 8px 10px -6px rgba(30, 27, 75, 0.12);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Transiciones suaves para vistas y tarjetas */
+    .view-panel {
+      animation: fadeSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Pulso visual para botón de Nota Rápida y grabación de voz */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #4F46E5;
+      animation: pulseRing 2.2s infinite;
+      pointer-events: none;
+    }
+
+    /* Barra de desplazamiento estilizada */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Estilo de tarjetas interactivas */
+    .saas-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .saas-card:hover {
+      border-color: #CBD5E1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       BARRA SUPERIOR DE NAVEGACIÓN & SELECTOR DE ROL INTERACTIVO
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        
+        <!-- Logo e Identidad de Marca -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-700 to-brand-500 flex items-center justify-center text-white shadow-md">
+              <i data-lucide="activity" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">Pulso<span class="text-brand-600">Comercial</span></span>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-100">SaaS CRM</span>
+              </div>
+              <p class="text-xs text-slate-500 hidden sm:block">De chats y Excel dispersos a cierres con control total</p>
+            </div>
+          </div>
+
+          <!-- Botón Arquitectura GitHub / Reset Demo (Móvil) -->
+          <div class="flex items-center gap-2 md:hidden">
+            <button onclick="openGithubModal()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 border border-slate-200" title="Estructura GitHub">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- SELECTOR DE ROL (3 Segmentos Objetivos) -->
+        <div class="flex items-center justify-between sm:justify-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto" role="tablist" aria-label="Selector de Rol de Usuario">
+          <button id="role-btn-admin" onclick="switchRole('admin')" class="role-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Administración</span>
+          </button>
+          <button id="role-btn-vendor" onclick="switchRole('vendor')" class="role-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span>Vendedor</span>
+            <span id="vendor-notif-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </button>
+          <button id="role-btn-client" onclick="switchRole('client')" class="role-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+            <i data-lucide="building-2" class="w-4 h-4"></i>
+            <span>Portal Cliente</span>
+            <span id="client-pending-badge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-brand-600 text-white font-bold">1</span>
+          </button>
+        </div>
+
+        <!-- Acciones Globales Desktop (Nota Rápida 10s + Info GitHub + Reset) -->
+        <div class="hidden md:flex items-center gap-2.5">
+          <button onclick="openQuickNoteModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer">
+            <i data-lucide="zap" class="w-4 h-4 text-amber-300"></i>
+            <span>Nota Rápida (10s)</span>
+          </button>
+          <button onclick="openGithubModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium transition-all" title="Guía de despliegue para GitHub Pages">
+            <i data-lucide="folder-git-2" class="w-4 h-4 text-slate-600"></i>
+            <span>GitHub</span>
+          </button>
+          <button onclick="resetDemoData()" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition-all" title="Restaurar datos iniciales de demostración">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       BANNER CONTEXTUAL DEL ROL ACTIVO
+       ===================================================================== -->
+  <div class="bg-brand-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-white/15 font-semibold uppercase tracking-wider text-[10px]" id="role-context-tag">Vista Gerencial</span>
+        <p id="role-context-desc" class="text-brand-100">Supervisión de cartera, alertas de venta cruzada, reactivación de clientes y control de riesgo crediticio.</p>
+      </div>
+      <div class="flex items-center gap-3 text-brand-200">
+        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Sincronización en tiempo real entre roles</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CONTENEDOR PRINCIPAL DE VISTAS DINÁMICAS
+       ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24">
+
+    <!-- *******************************************************************
+         VISTA 1: ADMINISTRACIÓN (Gerente / Dueño de Pyme)
+         ******************************************************************* -->
+    <section id="view-admin" class="view-panel space-y-6">
+      
+      <!-- KPIs Ejecutivos -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpis">
+        <!-- Renderizado dinámico por JS -->
+      </div>
+
+      <!-- Grid Principal Administración: Oportunidades Inteligentes + Control Crédito/Stock -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Columna Izquierda (7 cols): Motor de Oportunidades Inteligentes (Cross-Selling & Reactivación) -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="saas-card p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="p-1.5 rounded-lg bg-amber-50 text-amber-600">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                  </span>
+                  <h2 class="font-display font-bold text-lg text-slate-900">Motor de Oportunidades Inteligentes</h2>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">Detección automática de venta cruzada y clientes inactivos (+30/+60 días sin pedido).</p>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700" id="opportunities-count">3 detectadas</span>
+            </div>
+
+            <div id="admin-opportunities-list" class="divide-y divide-slate-100 mt-2">
+              <!-- Renderizado dinámico de oportunidades -->
+            </div>
+          </div>
+
+          <!-- Cronograma Crítico de Entregas y Servicios Programados -->
+          <div class="saas-card p-5">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
+                  <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <h2 class="font-display font-bold text-lg text-slate-900">Fechas Críticas de Entrega y Servicios</h2>
+                  <p class="text-xs text-slate-500">Compromisos cerrados sincronizados con logística y posventa.</p>
+                </div>
+              </div>
+            </div>
+            <div id="admin-deliveries-list" class="mt-4 space-y-3">
+              <!-- Renderizado dinámico de entregas -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha (5 cols): Control de Riesgo Crediticio y Catálogo/Stock -->
+        <div class="lg:col-span-5 space-y-5">
+          
+          <!-- Semáforo de Límites de Crédito por Cliente -->
+          <div class="saas-card p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="p-1.5 rounded-lg bg-rose-50 text-rose-600">
+                  <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <h3 class="font-display font-bold text-base text-slate-900">Control de Crédito por Cliente</h3>
+                  <p class="text-xs text-slate-500">Evita bloqueos al cierre ajustando líneas aprobadas.</p>
+                </div>
+              </div>
+            </div>
+            <div id="admin-credit-list" class="mt-4 space-y-3">
+              <!-- Renderizado dinámico de líneas de crédito -->
+            </div>
+          </div>
+
+          <!-- Inventario & Catálogo en Tiempo Real -->
+          <div class="saas-card p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="p-1.5 rounded-lg bg-brand-50 text-brand-600">
+                  <i data-lucide="package-search" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <h3 class="font-display font-bold text-base text-slate-900">Stock y Catálogo en Vivo</h3>
+                  <p class="text-xs text-slate-500">Sincronizado con el cotizador de vendedores.</p>
+                </div>
+              </div>
+              <button onclick="openRestockModal()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 px-2.5 py-1.5 rounded-lg">
+                + Reponer Stock
+              </button>
+            </div>
+            <div id="admin-inventory-list" class="mt-4 space-y-2.5">
+              <!-- Renderizado dinámico de productos/servicios -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- *******************************************************************
+         VISTA 2: VENDEDOR (Ejecutivo Comercial en Campo y Oficina)
+         ******************************************************************* -->
+    <section id="view-vendor" class="view-panel hidden space-y-6">
+      
+      <!-- Barra de Acciones Rápidas de Campo (Solución Hallazgo UX #1) -->
+      <div class="saas-card p-4 sm:p-5 bg-gradient-to-r from-white via-white to-brand-50/60 border-brand-100">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 uppercase tracking-wide">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> Modo Ruta / Entre Visitas
+            </span>
+            <h1 class="font-display font-bold text-xl text-slate-900 mt-0.5">Hola, Valeria Mendoza (Ejecutiva Comercial)</h1>
+            <p class="text-xs sm:text-sm text-slate-600">Registra acuerdos en 10 segundos, envía catálogos con tracking y arma cotizaciones sin sorpresas de stock o crédito.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="openQuickNoteModal()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-all">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-300"></i>
+              <span>Nota Rápida (10s)</span>
+            </button>
+            <button onclick="openCatalogShareModal()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold transition-all">
+              <i data-lucide="send" class="w-4 h-4 text-emerald-600"></i>
+              <span>Enviar Catálogo / Precios</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace Dividido: Izquierda (Ficha Unificada + Timeline) | Derecha (Constructor de Cotizaciones con Semáforo Crédito/Stock) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Columna Izquierda (6 cols): Selector de Cliente & Bitácora Unificada (WhatsApp + Llamadas + Visitas) -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="saas-card p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div>
+                <h2 class="font-display font-bold text-lg text-slate-900">Historial Unificado del Cliente</h2>
+                <p class="text-xs text-slate-500">Todo lo que antes estaba en chats, notas de voz y Excel, centralizado.</p>
+              </div>
+              <select id="vendor-client-selector" onchange="onVendorClientChange(this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <!-- Opciones cargadas por JS -->
+              </select>
+            </div>
+
+            <!-- Tarjeta Resumen del Cliente Seleccionado (Estado Crédito + Última Compra) -->
+            <div id="vendor-selected-client-summary" class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <!-- Renderizado dinámico -->
+            </div>
+
+            <!-- Entrada Rápida Inline de Seguimiento / Fecha Entrega -->
+            <form onsubmit="handleInlineTimelineSubmit(event)" class="mt-4 space-y-2.5 bg-brand-50/40 p-3.5 rounded-xl border border-brand-100">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-brand-800 flex items-center gap-1.5">
+                  <i data-lucide="message-square-plus" class="w-3.5 h-3.5"></i> Registrar seguimiento o compromiso
+                </span>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="insertQuickTag('Visita presencial realizada')" class="text-[11px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-brand-400">+ Visita</button>
+                  <button type="button" onclick="insertQuickTag('Solicitó cotización urgente')" class="text-[11px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-brand-400">+ Cotizar</button>
+                  <button type="button" onclick="insertQuickTag('Acuerdo de entrega coordinado')" class="text-[11px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 hover:border-brand-400">+ Entrega</button>
+                </div>
+              </div>
+              <textarea id="inline-note-text" rows="2" required placeholder="Ej: Conversamos en obra, requieren reposición de válvulas antes del viernes..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <label class="text-xs text-slate-600 font-medium">Próximo seguimiento / entrega:</label>
+                  <input type="date" id="inline-note-date" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs bg-white text-slate-700" />
+                </div>
+                <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-all">
+                  Guardar en Bitácora
+                </button>
+              </div>
+            </form>
+
+            <!-- Línea de Tiempo Unificada -->
+            <div class="mt-5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Actividad Reciente y Acuerdos</h3>
+              <div id="vendor-timeline-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+                <!-- Renderizado dinámico -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha (6 cols): Generador de Propuestas & Cotizaciones con Validación Preventiva de Crédito y Stock (Hallazgo UX #2) -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="saas-card p-5 border-t-4 border-t-brand-600">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="font-display font-bold text-lg text-slate-900">Constructor de Propuesta Comercial</h2>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Validación en Vivo</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Verifica crédito disponible y stock físico automáticamente antes de enviar al cliente.</p>
+              </div>
+            </div>
+
+            <!-- SEMÁFORO PREVENTIVO DE CRÉDITO Y STOCK (Hallazgo UX #2) -->
+            <div id="quote-validation-banner" class="mt-4 p-3.5 rounded-xl border transition-all">
+              <!-- Actualizado dinámicamente en tiempo real al agregar ítems -->
+            </div>
+
+            <!-- Selector para añadir ítems del catálogo -->
+            <div class="mt-4 flex flex-col sm:flex-row gap-2">
+              <select id="quote-product-select" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <!-- Productos cargados por JS -->
+              </select>
+              <div class="flex gap-2">
+                <input type="number" id="quote-product-qty" min="1" value="2" class="w-20 px-3 py-2 rounded-xl border border-slate-300 text-sm text-center font-semibold" />
+                <button type="button" onclick="addItemToQuoteBuilder()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold whitespace-nowrap transition-all">
+                  + Agregar
+                </button>
+              </div>
+            </div>
+
+            <!-- Tabla de ítems en la propuesta actual -->
+            <div class="mt-4 border border-slate-200 rounded-xl overflow-hidden">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-3 font-semibold">Producto / Servicio</th>
+                    <th class="py-2.5 px-2 font-semibold text-center">Cant.</th>
+                    <th class="py-2.5 px-2 font-semibold text-center">Stock</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Subtotal</th>
+                    <th class="py-2.5 px-2"></th>
+                  </tr>
+                </thead>
+                <tbody id="quote-builder-items" class="divide-y divide-slate-100">
+                  <!-- Ítems dinámicos -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Condiciones comerciales, fecha estimada de entrega y totales -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Condición de Pago</label>
+                <select id="quote-payment-terms" onchange="recalculateQuoteValidation()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+                  <option value="credit">Línea de Crédito Corporativa (30 días)</option>
+                  <option value="cash">Contado / Transferencia Anticipada</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha Comprometida Entrega/Servicio</label>
+                <input type="date" id="quote-delivery-date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium bg-white" />
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs text-slate-500 block">Total Propuesta Comercial</span>
+                <span id="quote-builder-total" class="font-display font-extrabold text-2xl text-slate-900">$0.00</span>
+              </div>
+              <button id="btn-send-quote" onclick="submitNewQuote()" class="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-bold shadow-sm transition-all">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Enviar Propuesta al Cliente</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Propuestas Enviadas y Estado de Negociación con Clientes -->
+          <div class="saas-card p-5">
+            <h3 class="font-display font-bold text-base text-slate-900 mb-3">Propuestas Activas y Acuerdos en Curso</h3>
+            <div id="vendor-quotes-status-list" class="space-y-3">
+              <!-- Renderizado dinámico -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- *******************************************************************
+         VISTA 3: PORTAL CLIENTE (Experiencia B2B/B2C Autoservicio y Acuerdos)
+         ******************************************************************* -->
+    <section id="view-client" class="view-panel hidden space-y-6">
+      
+      <!-- Cabecera del Portal del Cliente -->
+      <div class="saas-card p-5 bg-gradient-to-r from-brand-900 to-brand-700 text-white border-none">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-brand-100">Portal Exclusivo Clientes</span>
+              <span class="text-xs text-emerald-300 font-medium flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Cuenta Activa</span>
+            </div>
+            <h1 class="font-display font-bold text-2xl mt-1" id="client-portal-company-name">Constructora Andina S.A.C.</h1>
+            <p class="text-xs sm:text-sm text-brand-100 mt-0.5">Revisa tus cotizaciones personalizadas, negocia condiciones con tu ejecutivo, realiza pedidos y monitorea tus servicios.</p>
+          </div>
+          <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-3 rounded-xl border border-white/15">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-brand-200 block">Línea de Crédito Disponible</span>
+              <span id="client-portal-credit" class="font-display font-extrabold text-xl text-white">$4,200.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Principal Cliente: Propuestas Recibidas (Aprobar/Negociar) + Catálogo & Consumo de Servicios -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Izquierda (7 cols): Propuestas Comerciales Recibidas y Negociación Directa -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="saas-card p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <h2 class="font-display font-bold text-lg text-slate-900">Tus Propuestas y Cotizaciones</h2>
+                <p class="text-xs text-slate-500">Aprueba tu compra en un clic o envía una contraoferta/acuerdo a tu vendedor.</p>
+              </div>
+            </div>
+            <div id="client-quotes-list" class="mt-4 space-y-4">
+              <!-- Renderizado dinámico de propuestas para el cliente -->
+            </div>
+          </div>
+
+          <!-- Estado de Entregas y Consumo de Servicios Contratados -->
+          <div class="saas-card p-5">
+            <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
+              <span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
+                <i data-lucide="truck" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h2 class="font-display font-bold text-lg text-slate-900">Mis Pedidos, Entregas y Consumo de Servicios</h2>
+                <p class="text-xs text-slate-500">Fechas programadas de despacho y avance de mantenimientos o horas contratadas.</p>
+              </div>
+            </div>
+            <div id="client-orders-consumption" class="mt-4 space-y-3">
+              <!-- Renderizado dinámico -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha (5 cols): Catálogo Digital y Compra Directa -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="saas-card p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <h2 class="font-display font-bold text-lg text-slate-900">Catálogo y Precios Preferenciales</h2>
+                <p class="text-xs text-slate-500">Solicita pedido directo con disponibilidad confirmada.</p>
+              </div>
+            </div>
+            <div id="client-catalog-list" class="mt-4 space-y-3">
+              <!-- Renderizado dinámico de catálogo para compra directa -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       BOTÓN FLOTANTE MÓVIL / GLOBAL: "NOTA RÁPIDA EN 10 SEGUNDOS"
+       Resuelve explícitamente el hallazgo UX de breves ventanas entre visitas
+       ===================================================================== -->
+  <button onclick="openQuickNoteModal()" class="fixed bottom-5 right-5 z-40 pulse-ring flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-xl transition-transform hover:scale-105 cursor-pointer" aria-label="Registrar nota rápida en 10 segundos">
+    <i data-lucide="zap" class="w-5 h-5 text-amber-300"></i>
+    <span>Nota Rápida 10s</span>
+  </button>
+
+  <!-- =====================================================================
+       MODAL 1: REGISTRO ULTRARRÁPIDO ENTRE VISITAS ("NOTA RÁPIDA EN 10 SEG")
+       ===================================================================== -->
+  <div id="modal-quick-note" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 animate-[fadeSlideIn_0.2s_ease]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-slate-900">Registro Rápido entre Visitas</h3>
+            <p class="text-[11px] text-slate-500">Sin buscar carpetas: elige cliente, toca etiqueta y guarda.</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-quick-note')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitQuickNoteModal(event)" class="mt-4 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">1. Cliente (Búsqueda instantánea)</label>
+          <select id="quick-note-client" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <!-- Opciones cargadas dinámicamente -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">2. Resultado rápido (1 toque)</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="selectQuickOutcome(this, 'Visita exitosa - Pide cotización')" class="quick-outcome-btn text-left px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 hover:border-brand-500 hover:bg-brand-50 transition-all">
+              📋 Pide cotización
+            </button>
+            <button type="button" onclick="selectQuickOutcome(this, 'Acuerdo cerrado - Programar entrega')" class="quick-outcome-btn text-left px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 hover:border-emerald-500 hover:bg-emerald-50 transition-all">
+              🤝 Acuerdo cerrado
+            </button>
+            <button type="button" onclick="selectQuickOutcome(this, 'Reprogramar seguimiento próxima semana')" class="quick-outcome-btn text-left px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 hover:border-amber-500 hover:bg-amber-50 transition-all">
+              ⏳ Reprogramar
+            </button>
+            <button type="button" onclick="selectQuickOutcome(this, 'Oportunidad de venta cruzada detectada')" class="quick-outcome-btn text-left px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 hover:border-brand-500 hover:bg-brand-50 transition-all">
+              ✨ Venta cruzada
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-bold text-slate-700">3. Nota breve o dictado de voz</label>
+            <button type="button" id="btn-voice-sim" onclick="simulateVoiceDictation()" class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md">
+              <i data-lucide="mic" class="w-3 h-3"></i> Simular Dictado Voz
+            </button>
+          </div>
+          <textarea id="quick-note-body" rows="2" required placeholder="Escribe o dicta lo clave antes de arrancar a la siguiente visita..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha Entrega / Próximo Contacto</label>
+            <input type="date" id="quick-note-date" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition-all">
+              Guardar al Instante
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: ENVÍO DE CATÁLOGOS Y LISTAS DE PRECIOS EN UN CLIC
+       ===================================================================== -->
+  <div id="modal-catalog-share" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-slate-900">Enviar Catálogo y Precios</h3>
+            <p class="text-[11px] text-slate-500">Comparte enlace interactivo con precios actualizados y tracking.</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-catalog-share')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitCatalogShare(event)" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Cliente Destinatario</label>
+          <select id="share-catalog-client" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50">
+            <!-- Cargado dinámicamente -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Seleccionar Catálogo / Lista de Precios</label>
+          <select id="share-catalog-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="Catálogo General Q4 + Precios Mayoristas">📘 Catálogo General + Precios Mayoristas</option>
+            <option value="Pack Mantenimiento Preventivo & Repuestos">🛠️ Pack Mantenimiento Preventivo & Repuestos</option>
+            <option value="Lista de Ofertas por Reactivación (-12%)">🏷️ Lista Especial Reactivación (-12% Dcto)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Canal de Envío Directo</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/60 cursor-pointer text-xs font-semibold text-emerald-900">
+              <input type="radio" name="shareChannel" value="WhatsApp Business" checked class="accent-emerald-600" />
+              <span>WhatsApp Business</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs font-semibold text-slate-700">
+              <input type="radio" name="shareChannel" value="Correo Electrónico" class="accent-brand-600" />
+              <span>Correo Corporativo</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-all">
+          Enviar Catálogo y Registrar en Historial
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: NEGOCIACIÓN / ACUERDO DIRECTO ENTRE CLIENTE Y VENDEDOR
+       ===================================================================== -->
+  <div id="modal-negotiate" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="font-display font-bold text-base text-slate-900">Llegar a un Acuerdo Comercial</h3>
+          <p class="text-xs text-slate-500" id="negotiate-quote-subtitle">Propuesta #COT-104</p>
+        </div>
+        <button onclick="closeModal('modal-negotiate')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitNegotiationMessage(event)" class="mt-4 space-y-3.5">
+        <input type="hidden" id="negotiate-quote-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">¿Qué ajuste necesitas para cerrar el acuerdo?</label>
+          <select id="negotiate-topic" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-slate-50">
+            <option value="Solicito ajuste de fecha de entrega más temprana">📅 Adelantar fecha de entrega</option>
+            <option value="Solicito ampliar plazo de pago a 45 días">💳 Ampliar plazo de crédito a 45 días</option>
+            <option value="Solicito descuento por volumen en este pedido">🏷️ Descuento por volumen adicional</option>
+            <option value="Consulta técnica sobre instalación/servicio">🛠️ Aclaración sobre alcance del servicio</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mensaje directo al ejecutivo comercial</label>
+          <textarea id="negotiate-message" rows="3" required placeholder="Ej: Si nos entregan el lote este jueves antes de mediodía, aprobamos la orden hoy mismo..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition-all">
+          Enviar Propuesta de Acuerdo
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: REPOSICIÓN DE STOCK (ADMINISTRACIÓN)
+       ===================================================================== -->
+  <div id="modal-restock" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-display font-bold text-base text-slate-900">Ingreso Rápido de Stock</h3>
+        <button onclick="closeModal('modal-restock')" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitRestock(event)" class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Producto</label>
+          <select id="restock-product-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Unidades que ingresan a almacén</label>
+          <input type="number" id="restock-qty" min="1" value="15" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">
+          Actualizar Inventario en Vivo
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: GUÍA DE ESTRUCTURA PARA GITHUB PAGES
+       ===================================================================== -->
+  <div id="modal-github" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <i data-lucide="folder-git-2" class="w-5 h-5 text-brand-600"></i>
+          <h3 class="font-display font-bold text-base text-slate-900">Estructura Lista para GitHub Pages</h3>
+        </div>
+        <button onclick="closeModal('modal-github')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs sm:text-sm text-slate-600">
+        <p>Este archivo es <strong>100% autocontenido</strong> y funciona al instante subiéndolo como <code>index.html</code> a tu repositorio de GitHub Pages.</p>
+        <div class="bg-slate-900 text-slate-100 p-3.5 rounded-xl font-mono text-xs leading-relaxed">
+          <div>📁 pulso-comercial-crm/</div>
+          <div class="pl-4 text-emerald-400">├── index.html   <span class="text-slate-400"># Estructura semántica HTML5</span></div>
+          <div class="pl-4 text-sky-400">├── styles.css   <span class="text-slate-400"># Bloque &lt;style&gt; (Variables y animaciones)</span></div>
+          <div class="pl-4 text-amber-300">├── app.js       <span class="text-slate-400"># Bloque &lt;script&gt; (Estado, CRM y LocalStorage)</span></div>
+          <div class="pl-4 text-slate-300">└── README.md    <span class="text-slate-400"># Documentación UX/UI del proyecto</span></div>
+        </div>
+        <p class="text-xs text-slate-500">Si deseas modularizarlo en 3 archivos separados, simplemente corta el contenido de las etiquetas <code>&lt;style&gt;</code> y <code>&lt;script&gt;</code> (marcadas con comentarios divisorios) y enlázalas en el <code>&lt;head&gt;</code> y antes de cerrar <code>&lt;/body&gt;</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast No Intrusivas -->
+  <div id="toast-container" class="fixed bottom-20 sm:bottom-6 left-4 sm:left-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- =====================================================================
+       SECCIÓN JAVASCRIPT ES6+ MODULAR (Estado, Lógica de Negocio, Persistencia)
+       Para separar a GitHub Pages: mover todo el bloque <script> a `app.js`
+       ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * PULSOCOMERCIAL - NÚCLEO DE APLICACIÓN SAAS CRM (Vanilla JS ES6+)
+     * Arquitectura basada en Estado Reactivo + Persistencia en localStorage
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = 'pulso_comercial_crm_v1';
+
+    // Datos iniciales realistas enfocados en Pymes de Comercio y Servicios
+    const DEFAULT_STATE = {
+      currentRole: 'vendor', // 'admin' | 'vendor' | 'client'
+      selectedClientId: 'cli-1',
+      activeClientPortalId: 'cli-1', // Constructora Andina S.A.C.
+
+      clients: [
+        {
+          id: 'cli-1',
+          name: 'Constructora Andina S.A.C.',
+          sector: 'Construcción e Infraestructura',
+          contact: 'Ing. Carlos Paredes',
+          phone: '+51 987 654 321',
+          creditLimit: 6000,
+          creditUsed: 1800,
+          lastPurchaseDays: 12,
+          status: 'active',
+          previousPurchases: ['Bomba Centrífuga 2HP', 'Tubería PVC Alta Presión']
+        },
+        {
+          id: 'cli-2',
+          name: 'Ferretería Industrial El Maestro',
+          sector: 'Comercio Ferretero',
+          contact: 'Sra. Elena Quispe',
+          phone: '+51 945 221 890',
+          creditLimit: 2500,
+          creditUsed: 2250, // Cerca del límite para demostrar alerta preventiva
+          lastPurchaseDays: 45, // Inactivo +30 días
+          status: 'inactive_warning',
+          previousPurchases: ['Taladro Percutor Industrial', 'Discos de Corte x50']
+        },
+        {
+          id: 'cli-3',
+          name: 'Clínica Dental Sonrisa Total',
+          sector: 'Servicios de Salud',
+          contact: 'Dr. Javier Mendoza',
+          phone: '+51 912 334 556',
+          creditLimit: 4000,
+          creditUsed: 500,
+          lastPurchaseDays: 68, // Inactivo +60 días
+          status: 'inactive_critical',
+          previousPurchases: ['Compresor Silencioso Grado Médico']
+        }
+      ],
+
+      catalog: [
+        { id: 'prod-1', sku: 'EQ-101', name: 'Bomba Centrífuga Industrial 2HP', category: 'Equipamiento', price: 850, stock: 8, unit: 'und' },
+        { id: 'prod-2', sku: 'SV-204', name: 'Plan Mantenimiento Preventivo Trimestral', category: 'Servicio Técnico', price: 420, stock: 99, unit: 'plan' },
+        { id: 'prod-3', sku: 'AC-309', name: 'Kit Válvulas de Control y Manómetro', category: 'Accesorios', price: 310, stock: 3, unit: 'kit' }, // Stock bajo para demostrar alerta
+        { id: 'prod-4', sku: 'HR-412', name: 'Taladro Percutor Heavy-Duty 1100W', category: 'Herramientas', price: 540, stock: 12, unit: 'und' },
+        { id: 'prod-5', sku: 'SV-501', name: 'Instalación y Calibración en Planta', category: 'Servicio Técnico', price: 290, stock: 99, unit: 'serv' }
+      ],
+
+      opportunities: [
+        {
+          id: 'opp-1',
+          type: 'cross_sell',
+          clientId: 'cli-1',
+          clientName: 'Constructora Andina S.A.C.',
+          title: 'Venta Cruzada: Plan Mantenimiento + Kit Válvulas',
+          reason: 'Compró Bomba Centrífuga 2HP hace 12 días sin accesorios de protección.',
+          potentialValue: 730,
+          assigned: false
+        },
+        {
+          id: 'opp-2',
+          type: 'reactivation',
+          clientId: 'cli-2',
+          clientName: 'Ferretería Industrial El Maestro',
+          title: 'Reactivación (+45 días sin reposición)',
+          reason: 'Suele reponer herramientas eléctricas cada 30 días. Ofrecer pack con pago contado o ajuste de línea.',
+          potentialValue: 1620,
+          assigned: false
+        },
+        {
+          id: 'opp-3',
+          type: 'reactivation',
+          clientId: 'cli-3',
+          clientName: 'Clínica Dental Sonrisa Total',
+          title: 'Reactivación Crítica (+68 días inactivo)',
+          reason: 'Corresponde revisión semestral de compresor médico.',
+          potentialValue: 840,
+          assigned: false
+        }
+      ],
+
+      timeline: [
+        {
+          id: 'act-1',
+          clientId: 'cli-1',
+          type: 'note',
+          tag: 'Visita en Obra',
+          content: 'Ing. Carlos confirma ampliación de sistema hidráulico en etapa 2. Solicita cotización formal con entrega para la próxima semana.',
+          date: 'Hoy, 09:40 AM',
+          followUpDate: '2026-12-16',
+          author: 'Valeria Mendoza'
+        },
+        {
+          id: 'act-2',
+          clientId: 'cli-1',
+          type: 'catalog',
+          tag: 'Catálogo Enviado',
+          content: 'Enviado "Catálogo General + Precios Mayoristas" vía WhatsApp Business (Visto por el cliente).',
+          date: 'Ayer, 04:15 PM',
+          followUpDate: '',
+          author: 'Valeria Mendoza'
+        },
+        {
+          id: 'act-3',
+          clientId: 'cli-2',
+          type: 'note',
+          tag: 'Llamada Seguimiento',
+          content: 'Sra. Elena indica que tiene alta rotación de taladros pero necesita revisar saldo de factura anterior antes de nuevo pedido.',
+          date: 'Hace 3 días',
+          followUpDate: '2026-12-14',
+          author: 'Valeria Mendoza'
+        }
+      ],
+
+      quotes: [
+        {
+          id: 'COT-104',
+          clientId: 'cli-1',
+          clientName: 'Constructora Andina S.A.C.',
+          items: [
+            { productId: 'prod-1', name: 'Bomba Centrífuga Industrial 2HP', qty: 2, price: 850 },
+            { productId: 'prod-5', name: 'Instalación y Calibración en Planta', qty: 1, price: 290 }
+          ],
+          total: 1990,
+          paymentTerms: 'credit',
+          deliveryDate: '2026-12-18',
+          status: 'pending_client', // 'pending_client' | 'negotiating' | 'approved'
+          negotiationNotes: []
+        }
+      ],
+
+      ordersAndServices: [
+        {
+          id: 'ORD-889',
+          clientId: 'cli-1',
+          title: 'Suministro Bomba Centrífuga + Puesta en Marcha',
+          deliveryDate: '2026-12-15',
+          status: 'En ruta de entrega',
+          serviceConsumption: {
+            label: 'Horas de Soporte Técnico Incluidas',
+            used: 4,
+            total: 10
+          }
+        },
+        {
+          id: 'ORD-872',
+          clientId: 'cli-3',
+          title: 'Mantenimiento Preventivo Compresor Clínico',
+          deliveryDate: '2026-12-19',
+          status: 'Programado',
+          serviceConsumption: {
+            label: 'Visitas Trimestrales Consumidas',
+            used: 2,
+            total: 4
+          }
+        }
+      ],
+
+      // Estado temporal del constructor de cotizaciones del vendedor
+      quoteDraftItems: [
+        { productId: 'prod-1', qty: 1 },
+        { productId: 'prod-3', qty: 2 }
+      ]
+    };
+
+    // Cargar estado desde localStorage o inicializar con DEFAULT_STATE
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {
+        console.warn('No se pudo leer localStorage, usando datos por defecto.', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Error guardando en localStorage', e);
+      }
+    }
+
+    function resetDemoData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderAll();
+      showToast('Datos de demostración restaurados correctamente.', 'info');
+    }
+
+    // Utilidad de formato monetario
+    function formatCurrency(amount) {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN ENTRE ROLES (Administración / Vendedor / Cliente)
+    // =========================================================================
+    function switchRole(role) {
+      state.currentRole = role;
+      saveState();
+
+      // Actualizar botones de pestaña
+      const roles = ['admin', 'vendor', 'client'];
+      roles.forEach(r => {
+        const btn = document.getElementById(`role-btn-${r}`);
+        const view = document.getElementById(`view-${r}`);
+        if (r === role) {
+          btn.classList.add('bg-white', 'text-brand-700', 'shadow-xs');
+          btn.classList.remove('text-slate-600', 'hover:text-slate-900');
+          view.classList.remove('hidden');
+        } else {
+          btn.classList.remove('bg-white', 'text-brand-700', 'shadow-xs');
+          btn.classList.add('text-slate-600', 'hover:text-slate-900');
+          view.classList.add('hidden');
+        }
+      });
+
+      // Actualizar banner contextual superior
+      const tagEl = document.getElementById('role-context-tag');
+      const descEl = document.getElementById('role-context-desc');
+
+      if (role === 'admin') {
+        tagEl.textContent = 'Vista Administración';
+        descEl.textContent = 'Supervisión de cartera, alertas de venta cruzada, reactivación de clientes y control de riesgo crediticio.';
+      } else if (role === 'vendor') {
+        tagEl.textContent = 'Vista Ejecutivo Comercial';
+        descEl.textContent = 'Registro rápido entre visitas (10s), historial unificado y cotizador con validación en vivo de crédito y stock.';
+      } else {
+        tagEl.textContent = 'Portal del Cliente B2B';
+        descEl.textContent = 'Revisión de cotizaciones, negociación de acuerdos, compras directas y consumo de servicios.';
+      }
+
+      renderAll();
+    }
+
+    // =========================================================================
+    // RENDERIZADO GENERAL Y POR MÓDULOS
+    // =========================================================================
+    function renderAll() {
+      updateHeaderBadges();
+      renderAdminView();
+      renderVendorView();
+      renderClientView();
+      populateModalSelects();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function updateHeaderBadges() {
+      const pendingClientQuotes = state.quotes.filter(
+        q => q.clientId === state.activeClientPortalId && (q.status === 'pending_client' || q.status === 'negotiating')
+      ).length;
+      const badge = document.getElementById('client-pending-badge');
+      badge.textContent = pendingClientQuotes;
+      badge.style.display = pendingClientQuotes > 0 ? 'inline-block' : 'none';
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. RENDER VISTA ADMINISTRACIÓN
+    // -------------------------------------------------------------------------
+    function renderAdminView() {
+      const approvedTotal = state.quotes
+        .filter(q => q.status === 'approved')
+        .reduce((acc, q) => acc + q.total, 0) + 14850; // Base mensual acumulada
+      const activeQuotesTotal = state.quotes
+        .filter(q => q.status !== 'approved')
+        .reduce((acc, q) => acc + q.total, 0);
+      const pendingOpps = state.opportunities.filter(o => !o.assigned).length;
+
+      // KPIs
+      document.getElementById('admin-kpis').innerHTML = `
+        <div class="saas-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Ventas Cerradas (Mes)</span>
+            <span class="p-2 rounded-lg bg-emerald-50 text-emerald-600"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
+          </div>
+          <p class="font-display font-extrabold text-2xl text-slate-900 mt-2">${formatCurrency(approvedTotal)}</p>
+          <span class="text-xs text-emerald-600 font-semibold">+18.4% vs mes anterior</span>
+        </div>
+        <div class="saas-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Propuestas en Negociación</span>
+            <span class="p-2 rounded-lg bg-brand-50 text-brand-600"><i data-lucide="file-text" class="w-4 h-4"></i></span>
+          </div>
+          <p class="font-display font-extrabold text-2xl text-slate-900 mt-2">${formatCurrency(activeQuotesTotal)}</p>
+          <span class="text-xs text-slate-500">${state.quotes.filter(q => q.status !== 'approved').length} cotizaciones activas</span>
+        </div>
+        <div class="saas-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Oportunidades Detectadas</span>
+            <span class="p-2 rounded-lg bg-amber-50 text-amber-600"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+          </div>
+          <p class="font-display font-extrabold text-2xl text-slate-900 mt-2">${pendingOpps}</p>
+          <span class="text-xs text-amber-600 font-semibold">Cross-sell y reactivación</span>
+        </div>
+        <div class="saas-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Tasa de Adopción CRM</span>
+            <span class="p-2 rounded-lg bg-sky-50 text-sky-600"><i data-lucide="zap" class="w-4 h-4"></i></span>
+          </div>
+          <p class="font-display font-extrabold text-2xl text-slate-900 mt-2">94%</p>
+          <span class="text-xs text-slate-500">Notas registradas en &lt;15 seg</span>
+        </div>
+      `;
+
+      // Motor de Oportunidades Inteligentes
+      document.getElementById('opportunities-count').textContent = `${pendingOpps} por gestionar`;
+      document.getElementById('admin-opportunities-list').innerHTML = state.opportunities.map(opp => {
+        const isCross = opp.type === 'cross_sell';
+        return `
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isCross ? 'bg-brand-50 text-brand-700' : 'bg-amber-50 text-amber-700'}">
+                  ${isCross ? '✨ Venta Cruzada' : '🔄 Reactivación Cliente'}
+                </span>
+                <span class="text-xs font-bold text-slate-800">${opp.clientName}</span>
+                <span class="text-xs font-semibold text-emerald-600">Est. ${formatCurrency(opp.potentialValue)}</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-900">${opp.title}</p>
+              <p class="text-xs text-slate-500">${opp.reason}</p>
+            </div>
+            <div class="shrink-0">
+              ${opp.assigned
+                ? `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200"><i data-lucide="check" class="w-3.5 h-3.5"></i> Asignada a Vendedor</span>`
+                : `<button onclick="assignOpportunityToVendor('${opp.id}')" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-xs transition-all">Asignar Seguimiento</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Entregas y Servicios Programados
+      document.getElementById('admin-deliveries-list').innerHTML = state.ordersAndServices.map(ord => {
+        const client = state.clients.find(c => c.id === ord.clientId);
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-brand-700">${ord.id}</span>
+                <span class="text-xs font-semibold text-slate-800">${client ? client.name : ''}</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-900 mt-0.5">${ord.title}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <span class="text-[11px] text-slate-500 block">Fecha Comprometida</span>
+                <span class="text-xs font-bold text-slate-800">${ord.deliveryDate}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800">${ord.status}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Control de Crédito por Cliente (Permite ampliar crédito y desbloquear cierres)
+      document.getElementById('admin-credit-list').innerHTML = state.clients.map(cli => {
+        const available = cli.creditLimit - cli.creditUsed;
+        const pct = Math.min(100, Math.round((cli.creditUsed / cli.creditLimit) * 100));
+        const isTight = pct >= 80;
+        return `
+          <div class="p-3 rounded-xl border ${isTight ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-white'}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-900">${cli.name}</span>
+              <span class="text-xs font-bold ${isTight ? 'text-amber-700' : 'text-emerald-700'}">Disp: ${formatCurrency(available)}</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mt-2">
+              <div class="h-full ${isTight ? 'bg-amber-500' : 'bg-emerald-500'}" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between mt-2 text-[11px] text-slate-500">
+              <span>Usado: ${formatCurrency(cli.creditUsed)} / Límite: ${formatCurrency(cli.creditLimit)}</span>
+              <button onclick="increaseClientCredit('${cli.id}', 1500)" class="font-semibold text-brand-600 hover:underline">+ Ampliar $1,500</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Stock en Tiempo Real
+      document.getElementById('admin-inventory-list').innerHTML = state.catalog.map(prod => {
+        const lowStock = prod.stock <= 4;
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+            <div>
+              <p class="font-semibold text-slate-900">${prod.name}</p>
+              <span class="text-slate-500">SKU: ${prod.sku} • ${formatCurrency(prod.price)}</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-bold ${lowStock ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+              ${prod.stock >= 90 ? 'Disponible' : `${prod.stock} ${prod.unit}`}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. RENDER VISTA VENDEDOR
+    // -------------------------------------------------------------------------
+    function renderVendorView() {
+      // Poblar selector de cliente
+      const selector = document.getElementById('vendor-client-selector');
+      selector.innerHTML = state.clients.map(c =>
+        `<option value="${c.id}" ${c.id === state.selectedClientId ? 'selected' : ''}>${c.name}</option>`
+      ).join('');
+
+      const client = state.clients.find(c => c.id === state.selectedClientId) || state.clients[0];
+      const availableCredit = client.creditLimit - client.creditUsed;
+      const creditHealthy = availableCredit >= 1000;
+
+      // Resumen ficha del cliente
+      document.getElementById('vendor-selected-client-summary').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-sm font-bold text-slate-900">${client.contact} <span class="text-xs font-normal text-slate-500">(${client.sector})</span></p>
+            <p class="text-xs text-slate-600 mt-0.5">Tel: ${client.phone} • Última compra: hace ${client.lastPurchaseDays} días</p>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl border ${creditHealthy ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-amber-50 border-amber-200 text-amber-800'}">
+            <span class="text-[10px] uppercase font-bold block">Crédito Disponible</span>
+            <span class="text-sm font-extrabold">${formatCurrency(availableCredit)}</span>
+          </div>
+        </div>
+      `;
+
+      // Timeline filtrada o priorizada para el cliente seleccionado
+      const clientActivities = state.timeline.filter(t => t.clientId === client.id);
+      const timelineContainer = document.getElementById('vendor-timeline-list');
+
+      if (clientActivities.length === 0) {
+        timelineContainer.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Aún no hay notas registradas para este cliente. Usa "Nota Rápida (10s)" para empezar.</p>`;
+      } else {
+        timelineContainer.innerHTML = clientActivities.map(act => {
+          const isCatalog = act.type === 'catalog';
+          return `
+            <div class="p-3 rounded-xl border border-slate-200/80 bg-white relative pl-4 border-l-4 ${isCatalog ? 'border-l-emerald-500' : 'border-l-brand-500'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${isCatalog ? 'bg-emerald-50 text-emerald-700' : 'bg-brand-50 text-brand-700'}">${act.tag}</span>
+                <span class="text-[11px] text-slate-400">${act.date}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">${act.content}</p>
+              ${act.followUpDate ? `
+                <div class="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[11px] font-semibold">
+                  <i data-lucide="calendar" class="w-3 h-3"></i> Compromiso / Entrega: ${act.followUpDate}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Constructor de Cotizaciones: Poblar catálogo
+      const prodSelect = document.getElementById('quote-product-select');
+      prodSelect.innerHTML = state.catalog.map(p =>
+        `<option value="${p.id}">${p.name} — ${formatCurrency(p.price)} (${p.stock >= 90 ? 'Disp.' : 'Stock: ' + p.stock})</option>`
+      ).join('');
+
+      // Fecha de entrega por defecto (+4 días)
+      const deliveryInput = document.getElementById('quote-delivery-date');
+      if (!deliveryInput.value) {
+        deliveryInput.value = '2026-12-17';
+      }
+
+      renderQuoteBuilderItems();
+
+      // Lista de propuestas enviadas y mensajes de negociación del cliente
+      const quotesStatusList = document.getElementById('vendor-quotes-status-list');
+      quotesStatusList.innerHTML = state.quotes.map(q => {
+        let badge = '';
+        if (q.status === 'approved') {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✅ Compra Aprobada</span>`;
+        } else if (q.status === 'negotiating') {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">💬 Cliente pide acuerdo</span>`;
+        } else {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700">⏳ Enviada a Cliente</span>`;
+        }
+
+        const notesHtml = q.negotiationNotes && q.negotiationNotes.length > 0
+          ? `<div class="mt-2.5 p-2.5 rounded-lg bg-amber-50/80 border border-amber-200 text-xs text-amber-900 space-y-1">
+              <p class="font-bold">Mensaje del cliente para cerrar acuerdo:</p>
+              ${q.negotiationNotes.map(n => `<p>• "${n}"</p>`).join('')}
+            </div>`
+          : '';
+
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold text-brand-700">${q.id}</span>
+                <span class="text-xs font-bold text-slate-800 ml-1.5">${q.clientName}</span>
+              </div>
+              ${badge}
+            </div>
+            <div class="flex items-center justify-between mt-2 text-xs text-slate-600">
+              <span>${q.items.length} ítems • Entrega: ${q.deliveryDate}</span>
+              <span class="font-bold text-slate-900 text-sm">${formatCurrency(q.total)}</span>
+            </div>
+            ${notesHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Renderizado de ítems en el cotizador y VALIDACIÓN PREVENTIVA DE CRÉDITO Y STOCK
+    function renderQuoteBuilderItems() {
+      const tbody = document.getElementById('quote-builder-items');
+      let total = 0;
+      let stockIssues = [];
+
+      if (state.quoteDraftItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-xs text-slate-400">Agrega productos o servicios para armar la propuesta.</td></tr>`;
+      } else {
+        tbody.innerHTML = state.quoteDraftItems.map((draft, idx) => {
+          const prod = state.catalog.find(p => p.id === draft.productId);
+          if (!prod) return '';
+          const subtotal = prod.price * draft.qty;
+          total += subtotal;
+          const hasEnoughStock = prod.stock >= draft.qty;
+          if (!hasEnoughStock) {
+            stockIssues.push(`${prod.name} (solicitas ${draft.qty}, hay ${prod.stock})`);
+          }
+
+          return `
+            <tr class="${!hasEnoughStock ? 'bg-rose-50/70' : ''}">
+              <td class="py-2.5 px-3 font-medium text-slate-800">${prod.name}</td>
+              <td class="py-2.5 px-2 text-center font-bold">${draft.qty}</td>
+              <td class="py-2.5 px-2 text-center">
+                ${hasEnoughStock
+                  ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[11px] font-bold">OK (${prod.stock >= 90 ? 'Disp' : prod.stock})</span>`
+                  : `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[11px] font-bold">⚠️ Falta (${prod.stock})</span>`
+                }
+              </td>
+              <td class="py-2.5 px-3 text-right font-semibold">${formatCurrency(subtotal)}</td>
+              <td class="py-2.5 px-2 text-right">
+                <button type="button" onclick="removeQuoteDraftItem(${idx})" class="text-slate-400 hover:text-rose-600 p-1">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('quote-builder-total').textContent = formatCurrency(total);
+      recalculateQuoteValidation(total, stockIssues);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function recalculateQuoteValidation(forcedTotal, forcedStockIssues) {
+      // Calcular si no vienen por parámetro
+      let total = forcedTotal;
+      let stockIssues = forcedStockIssues;
+
+      if (total === undefined) {
+        total = 0;
+        stockIssues = [];
+        state.quoteDraftItems.forEach(draft => {
+          const prod = state.catalog.find(p => p.id === draft.productId);
+          if (prod) {
+            total += prod.price * draft.qty;
+            if (prod.stock < draft.qty) {
+              stockIssues.push(`${prod.name} (solicitas ${draft.qty}, hay ${prod.stock})`);
+            }
+          }
+        });
+      }
+
+      const client = state.clients.find(c => c.id === state.selectedClientId) || state.clients[0];
+      const availableCredit = client.creditLimit - client.creditUsed;
+      const paymentTerms = document.getElementById('quote-payment-terms').value;
+      const creditExceeded = paymentTerms === 'credit' && total > availableCredit;
+
+      const banner = document.getElementById('quote-validation-banner');
+      const sendBtn = document.getElementById('btn-send-quote');
+
+      if (state.quoteDraftItems.length === 0) {
+        banner.className = 'mt-4 p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-600';
+        banner.innerHTML = 'Selecciona ítems del catálogo para validar stock y línea de crédito en tiempo real.';
+        sendBtn.disabled = true;
+        return;
+      }
+
+      if (creditExceeded || stockIssues.length > 0) {
+        banner.className = 'mt-4 p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-xs space-y-1.5';
+        let alertsHtml = `<div class="flex items-center gap-1.5 font-bold text-rose-700"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Alerta Preventiva antes del Cierre:</div>`;
+        if (creditExceeded) {
+          alertsHtml += `<p>• <strong>Crédito insuficiente:</strong> La propuesta (${formatCurrency(total)}) supera el saldo disponible de ${client.name} (${formatCurrency(availableCredit)}). Cambia a <em>Pago Contado</em> o solicita ampliación en Administración.</p>`;
+        }
+        if (stockIssues.length > 0) {
+          alertsHtml += `<p>• <strong>Stock restringido:</strong> ${stockIssues.join(', ')}. Ajusta la cantidad o repón inventario.</p>`;
+        }
+        banner.innerHTML = alertsHtml;
+        sendBtn.disabled = true;
+      } else {
+        banner.className = 'mt-4 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/80 text-emerald-900 text-xs flex items-center justify-between gap-2';
+        banner.innerHTML = `
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+            <div>
+              <p class="font-bold text-emerald-800">Validación Exitosa: Stock y Crédito Aprobados</p>
+              <p class="text-emerald-700 mt-0.5">${paymentTerms === 'credit' ? `Cubre con holgura el crédito disponible (${formatCurrency(availableCredit)}).` : 'Modalidad Pago Contado sin restricción de línea.'}</p>
+            </div>
+          </div>
+        `;
+        sendBtn.disabled = false;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. RENDER VISTA CLIENTE (Portal B2B/B2C)
+    // -------------------------------------------------------------------------
+    function renderClientView() {
+      const client = state.clients.find(c => c.id === state.activeClientPortalId) || state.clients[0];
+      const availableCredit = client.creditLimit - client.creditUsed;
+
+      document.getElementById('client-portal-company-name').textContent = client.name;
+      document.getElementById('client-portal-credit').textContent = formatCurrency(availableCredit);
+
+      // Propuestas recibidas por el cliente
+      const clientQuotes = state.quotes.filter(q => q.clientId === client.id);
+      const quotesContainer = document.getElementById('client-quotes-list');
+
+      if (clientQuotes.length === 0) {
+        quotesContainer.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No tienes cotizaciones pendientes en este momento.</p>`;
+      } else {
+        quotesContainer.innerHTML = clientQuotes.map(q => {
+          const isApproved = q.status === 'approved';
+          return `
+            <div class="p-4 rounded-2xl border ${isApproved ? 'border-emerald-200 bg-emerald-50/30' : 'border-brand-200 bg-white shadow-xs'}">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                <div>
+                  <span class="text-xs font-extrabold text-brand-700">${q.id}</span>
+                  <span class="text-xs text-slate-500 ml-2">Entrega estimada: <strong>${q.deliveryDate}</strong></span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isApproved ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                  ${isApproved ? '✅ Pedido Confirmado' : (q.status === 'negotiating' ? '💬 Acuerdo en Revisión' : 'Pendiente de tu Aprobación')}
+                </span>
+              </div>
+
+              <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                ${q.items.map(it => `
+                  <li class="flex justify-between">
+                    <span>${it.qty}x ${it.name}</span>
+                    <span class="font-semibold">${formatCurrency(it.qty * it.price)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+
+              <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] text-slate-500 block">Total (${q.paymentTerms === 'credit' ? 'Crédito 30 días' : 'Contado'})</span>
+                  <span class="font-display font-extrabold text-xl text-slate-900">${formatCurrency(q.total)}</span>
+                </div>
+                ${!isApproved ? `
+                  <div class="flex flex-wrap gap-2">
+                    <button onclick="openNegotiateModal('${q.id}')" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all">
+                      💬 Acordar Condiciones
+                    </button>
+                    <button onclick="approveQuoteAsClient('${q.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-all">
+                      ✓ Aprobar y Comprar
+                    </button>
+                  </div>
+                ` : `<span class="text-xs font-semibold text-emerald-700">Orden integrada en cronograma de despacho</span>`}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Pedidos y Consumo de Servicios
+      const myOrders = state.ordersAndServices.filter(o => o.clientId === client.id);
+      document.getElementById('client-orders-consumption').innerHTML = myOrders.map(ord => {
+        const pct = Math.round((ord.serviceConsumption.used / ord.serviceConsumption.total) * 100);
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-brand-700">${ord.id}</span>
+                <h4 class="text-sm font-bold text-slate-900">${ord.title}</h4>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800">${ord.status} • ${ord.deliveryDate}</span>
+            </div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200/60">
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium text-slate-600">${ord.serviceConsumption.label}</span>
+                <span class="font-bold text-slate-900">${ord.serviceConsumption.used} / ${ord.serviceConsumption.total}</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-600 rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Catálogo de Compra Directa para el Cliente
+      document.getElementById('client-catalog-list').innerHTML = state.catalog.map(prod => `
+        <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3 hover:border-brand-300 transition-all">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">${prod.category}</span>
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900">${prod.name}</h4>
+            <span class="text-xs font-extrabold text-slate-800">${formatCurrency(prod.price)} <span class="font-normal text-slate-500">/ ${prod.unit}</span></span>
+          </div>
+          <button onclick="directClientPurchase('${prod.id}')" class="shrink-0 px-3 py-2 rounded-xl bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white text-xs font-bold transition-all">
+            + Pedir
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // ACCIONES INTERACTIVAS DE USUARIO (Flujos entre los 3 Roles)
+    // =========================================================================
+
+    function onVendorClientChange(clientId) {
+      state.selectedClientId = clientId;
+      saveState();
+      renderVendorView();
+    }
+
+    // Nota rápida en 10 segundos (Modal Flotante)
+    function openQuickNoteModal() {
+      populateModalSelects();
+      document.getElementById('quick-note-client').value = state.selectedClientId;
+      document.getElementById('quick-note-body').value = '';
+      document.getElementById('modal-quick-note').classList.remove('hidden');
+    }
+
+    function selectQuickOutcome(btn, text) {
+      document.querySelectorAll('.quick-outcome-btn').forEach(b => b.classList.remove('ring-2', 'ring-brand-500', 'bg-brand-50'));
+      btn.classList.add('ring-2', 'ring-brand-500', 'bg-brand-50');
+      const textarea = document.getElementById('quick-note-body');
+      if (!textarea.value.includes(text)) {
+        textarea.value = `${text}. ${textarea.value}`.trim();
+      }
+    }
+
+    function simulateVoiceDictation() {
+      const btn = document.getElementById('btn-voice-sim');
+      btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> Escuchando...`;
+      setTimeout(() => {
+        const samples = [
+          'Cliente confirma requerimiento de reposición urgente para el jueves; revisar línea de crédito antes de emitir orden.',
+          'Acordamos envío de catálogo actualizado con precios de mantenimiento preventivo y visita técnica el martes.'
+        ];
+        const randomSample = samples[Math.floor(Math.random() * samples.length)];
+        document.getElementById('quick-note-body').value = randomSample;
+        btn.innerHTML = `<i data-lucide="mic" class="w-3 h-3"></i> Dictado listo ✓`;
+        if (window.lucide) lucide.createIcons();
+      }, 650);
+    }
+
+    function submitQuickNoteModal(e) {
+      e.preventDefault();
+      const clientId = document.getElementById('quick-note-client').value;
+      const body = document.getElementById('quick-note-body').value.trim();
+      const followUpDate = document.getElementById('quick-note-date').value;
+
+      if (!body) return;
+
+      state.timeline.unshift({
+        id: 'act-' + Date.now(),
+        clientId,
+        type: 'note',
+        tag: 'Nota Rápida 10s',
+        content: body,
+        date: 'Justo ahora',
+        followUpDate,
+        author: 'Valeria Mendoza'
+      });
+
+      state.selectedClientId = clientId;
+      saveState();
+      closeModal('modal-quick-note');
+      renderAll();
+      showToast('Seguimiento guardado en la ficha del cliente en tiempo real.', 'success');
+    }
+
+    // Seguimiento inline desde la vista Vendedor
+    function insertQuickTag(tagText) {
+      const textarea = document.getElementById('inline-note-text');
+      textarea.value = textarea.value ? `${textarea.value} | ${tagText}` : `${tagText}: `;
+      textarea.focus();
+    }
+
+    function handleInlineTimelineSubmit(e) {
+      e.preventDefault();
+      const text = document.getElementById('inline-note-text').value.trim();
+      const date = document.getElementById('inline-note-date').value;
+      if (!text) return;
+
+      state.timeline.unshift({
+        id: 'act-' + Date.now(),
+        clientId: state.selectedClientId,
+        type: 'note',
+        tag: 'Seguimiento Comercial',
+        content: text,
+        date: 'Justo ahora',
+        followUpDate: date,
+        author: 'Valeria Mendoza'
+      });
+
+      document.getElementById('inline-note-text').value = '';
+      document.getElementById('inline-note-date').value = '';
+      saveState();
+      renderVendorView();
+      showToast('Acuerdo y fecha registrados en la bitácora.', 'success');
+    }
+
+    // Envío de catálogos y precios
+    function openCatalogShareModal() {
+      populateModalSelects();
+      document.getElementById('share-catalog-client').value = state.selectedClientId;
+      document.getElementById('modal-catalog-share').classList.remove('hidden');
+    }
+
+    function submitCatalogShare(e) {
+      e.preventDefault();
+      const clientId = document.getElementById('share-catalog-client').value;
+      const catalogType = document.getElementById('share-catalog-type').value;
+      const channel = document.querySelector('input[name="shareChannel"]:checked').value;
+
+      state.timeline.unshift({
+        id: 'act-' + Date.now(),
+        clientId,
+        type: 'catalog',
+        tag: 'Catálogo y Precios',
+        content: `Enviado "${catalogType}" mediante ${channel}. Enlace interactivo activo.`,
+        date: 'Justo ahora',
+        followUpDate: '',
+        author: 'Valeria Mendoza'
+      });
+
+      state.selectedClientId = clientId;
+      saveState();
+      closeModal('modal-catalog-share');
+      renderVendorView();
+      showToast(`Catálogo enviado por ${channel} y registrado en el historial.`, 'success');
+    }
+
+    // Constructor de cotizaciones
+    function addItemToQuoteBuilder() {
+      const productId = document.getElementById('quote-product-select').value;
+      const qty = parseInt(document.getElementById('quote-product-qty').value, 10) || 1;
+
+      const existing = state.quoteDraftItems.find(i => i.productId === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.quoteDraftItems.push({ productId, qty });
+      }
+      renderQuoteBuilderItems();
+    }
+
+    function removeQuoteDraftItem(index) {
+      state.quoteDraftItems.splice(index, 1);
+      renderQuoteBuilderItems();
+    }
+
+    function submitNewQuote() {
+      if (state.quoteDraftItems.length === 0) return;
+
+      const client = state.clients.find(c => c.id === state.selectedClientId);
+      const paymentTerms = document.getElementById('quote-payment-terms').value;
+      const deliveryDate = document.getElementById('quote-delivery-date').value || '2026-12-18';
+
+      let total = 0;
+      const items = state.quoteDraftItems.map(draft => {
+        const prod = state.catalog.find(p => p.id === draft.productId);
+        total += prod.price * draft.qty;
+        return { productId: prod.id, name: prod.name, qty: draft.qty, price: prod.price };
+      });
+
+      const newQuoteId = 'COT-' + Math.floor(105 + Math.random() * 890);
+
+      state.quotes.unshift({
+        id: newQuoteId,
+        clientId: client.id,
+        clientName: client.name,
+        items,
+        total,
+        paymentTerms,
+        deliveryDate,
+        status: 'pending_client',
+        negotiationNotes: []
+      });
+
+      // Si es el cliente del portal activo, lo verá inmediatamente al cambiar a "Portal Cliente"
+      state.activeClientPortalId = client.id;
+      state.quoteDraftItems = [];
+
+      saveState();
+      renderAll();
+      showToast(`Propuesta ${newQuoteId} enviada a ${client.name}. Cambia a "Portal Cliente" para aprobarla.`, 'success');
+    }
+
+    // Acciones del Cliente: Negociar y Aprobar Compra
+    function openNegotiateModal(quoteId) {
+      document.getElementById('negotiate-quote-id').value = quoteId;
+      document.getElementById('negotiate-quote-subtitle').textContent = `Propuesta ${quoteId}`;
+      document.getElementById('negotiate-message').value = '';
+      document.getElementById('modal-negotiate').classList.remove('hidden');
+    }
+
+    function submitNegotiationMessage(e) {
+      e.preventDefault();
+      const quoteId = document.getElementById('negotiate-quote-id').value;
+      const topic = document.getElementById('negotiate-topic').value;
+      const msg = document.getElementById('negotiate-message').value.trim();
+
+      const quote = state.quotes.find(q => q.id === quoteId);
+      if (quote) {
+        quote.status = 'negotiating';
+        quote.negotiationNotes.push(`${topic}: ${msg}`);
+      }
+
+      saveState();
+      closeModal('modal-negotiate');
+      renderAll();
+      showToast('Solicitud de acuerdo enviada a tu ejecutivo comercial.', 'info');
+    }
+
+    function approveQuoteAsClient(quoteId) {
+      const quote = state.quotes.find(q => q.id === quoteId);
+      if (!quote || quote.status === 'approved') return;
+
+      quote.status = 'approved';
+
+      // Descontar stock y actualizar crédito utilizado
+      quote.items.forEach(item => {
+        const prod = state.catalog.find(p => p.id === item.productId);
+        if (prod && prod.stock < 90) {
+          prod.stock = Math.max(0, prod.stock - item.qty);
+        }
+      });
+
+      const client = state.clients.find(c => c.id === quote.clientId);
+      if (client && quote.paymentTerms === 'credit') {
+        client.creditUsed += quote.total;
+      }
+
+      // Crear orden de entrega/servicio sincronizada con Administración y Cliente
+      state.ordersAndServices.unshift({
+        id: 'ORD-' + Math.floor(900 + Math.random() * 99),
+        clientId: quote.clientId,
+        title: quote.items.map(i => `${i.qty}x ${i.name}`).join(' + '),
+        deliveryDate: quote.deliveryDate,
+        status: 'Confirmado - En preparación',
+        serviceConsumption: {
+          label: 'Garantía y Soporte Postventa Activo',
+          used: 1,
+          total: 6
+        }
+      });
+
+      saveState();
+      renderAll();
+      showToast(`¡Compra aprobada! Pedido ${quote.id} agendado para entrega el ${quote.deliveryDate}.`, 'success');
+    }
+
+    function directClientPurchase(productId) {
+      const prod = state.catalog.find(p => p.id === productId);
+      const client = state.clients.find(c => c.id === state.activeClientPortalId);
+      if (!prod || !client) return;
+
+      if (prod.stock <= 0) {
+        showToast('Producto temporalmente sin stock disponible.', 'error');
+        return;
+      }
+
+      if (prod.stock < 90) prod.stock -= 1;
+
+      state.ordersAndServices.unshift({
+        id: 'ORD-' + Math.floor(900 + Math.random() * 99),
+        clientId: client.id,
+        title: `Pedido Directo: 1x ${prod.name}`,
+        deliveryDate: '2026-12-16',
+        status: 'Despacho Express',
+        serviceConsumption: {
+          label: 'Cobertura de Servicio Postventa',
+          used: 1,
+          total: 3
+        }
+      });
+
+      saveState();
+      renderAll();
+      showToast(`Pedido directo de "${prod.name}" registrado con éxito.`, 'success');
+    }
+
+    // Acciones de Administración
+    function assignOpportunityToVendor(oppId) {
+      const opp = state.opportunities.find(o => o.id === oppId);
+      if (!opp) return;
+      opp.assigned = true;
+
+      state.timeline.unshift({
+        id: 'act-' + Date.now(),
+        clientId: opp.clientId,
+        type: 'note',
+        tag: 'Alerta Gerencia',
+        content: `Administración asignó oportunidad: ${opp.title} (${opp.reason})`,
+        date: 'Justo ahora',
+        followUpDate: '2026-12-15',
+        author: 'Dirección Comercial'
+      });
+
+      saveState();
+      renderAll();
+      showToast('Oportunidad asignada al ejecutivo comercial con prioridad.', 'success');
+    }
+
+    function increaseClientCredit(clientId, extraAmount) {
+      const client = state.clients.find(c => c.id === clientId);
+      if (!client) return;
+      client.creditLimit += extraAmount;
+      saveState();
+      renderAll();
+      showToast(`Línea de crédito de ${client.name} ampliada en ${formatCurrency(extraAmount)}.`, 'success');
+    }
+
+    function openRestockModal() {
+      populateModalSelects();
+      document.getElementById('modal-restock').classList.remove('hidden');
+    }
+
+    function submitRestock(e) {
+      e.preventDefault();
+      const prodId = document.getElementById('restock-product-select').value;
+      const qty = parseInt(document.getElementById('restock-qty').value, 10) || 0;
+      const prod = state.catalog.find(p => p.id === prodId);
+      if (prod && qty > 0) {
+        prod.stock += qty;
+        saveState();
+        renderAll();
+        closeModal('modal-restock');
+        showToast(`Stock actualizado: +${qty} unidades de ${prod.name}.`, 'success');
+      }
+    }
+
+    // =========================================================================
+    // UTILIDADES DE MODALES Y NOTIFICACIONES TOAST
+    // =========================================================================
+    function populateModalSelects() {
+      const clientOptions = state.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      const qnSelect = document.getElementById('quick-note-client');
+      const scSelect = document.getElementById('share-catalog-client');
+      if (qnSelect) qnSelect.innerHTML = clientOptions;
+      if (scSelect) scSelect.innerHTML = clientOptions;
+
+      const restockSelect = document.getElementById('restock-product-select');
+      if (restockSelect) {
+        restockSelect.innerHTML = state.catalog
+          .filter(p => p.stock < 90)
+          .map(p => `<option value="${p.id}">${p.name} (Actual: ${p.stock})</option>`)
+          .join('');
+      }
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function openGithubModal() {
+      document.getElementById('modal-github').classList.remove('hidden');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-slate-900 text-white border-emerald-500',
+        info: 'bg-brand-900 text-white border-brand-400',
+        error: 'bg-rose-900 text-white border-rose-400'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border-l-4 text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all ${colors[type] || colors.success}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 250);
+      }, 3600);
+    }
+
+    // Inicialización al cargar el DOM
+    window.addEventListener('DOMContentLoaded', () => {
+      switchRole(state.currentRole || 'vendor');
+    });
+  </script>
+</body>
+</html>
